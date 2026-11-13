@@ -1,0 +1,19 @@
+[Unit]
+Description=llama.cpp CPU embedding server for Tabby (Nomic-Embed-Text v1.5)
+
+[Container]
+Image=ghcr.io/ggml-org/llama.cpp:server
+ContainerName=tabby-embed
+Network=tabby.network
+Exec=-hf nomic-ai/nomic-embed-text-v1.5-GGUF:Q8_0 --embedding --host 0.0.0.0 --port 8080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048
+Environment=LLAMA_CACHE=/models
+Volume=tabby-models:/models
+PodmanArgs=--memory=1g
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

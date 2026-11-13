@@ -1,0 +1,14 @@
+# Tabby server config, mounted read-only into the tabby container at /data/config.toml.
+# Models are served by llama.cpp containers on CPU: the image's own model runner needs an NVIDIA GPU.
+
+[model.completion.http]
+kind = "llama.cpp/completion"
+# Do NOT append /v1.
+api_endpoint = "http://tabby-llama:8080"
+# Fill-in-the-middle template for the Qwen2.5-Coder model series.
+prompt_template = "<|fim_prefix|>{prefix}<|fim_suffix|>{suffix}<|fim_middle|>"
+
+# Tabby always starts an embedding model (code search / indexing), so it must be configured too.
+[model.embedding.http]
+kind = "llama.cpp/embedding"
+api_endpoint = "http://tabby-embed:8080"

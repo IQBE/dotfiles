@@ -65,6 +65,18 @@ echo "Using stow to create the symbolic links..."
 stow .
 sudo stow -t / root-symlinks
 
+# Self-hosted services (Podman Quadlets in .config/containers/systemd)
+echo "Building the Tabby code-completion model..."
+if ! ./build-tabby-model.sh; then
+  echo "Tabby model build failed: run ./build-tabby-model.sh again before starting Tabby." | tee -a log.txt
+fi
+echo "Starting self-hosted services..."
+systemctl --user daemon-reload
+shopt -s nullglob
+for unit in .config/containers/systemd/*.container; do
+  systemctl --user start "$(basename "$unit" .container).service" || echo "Failed to start $(basename "$unit")" | tee -a log.txt
+done
+
 # Remove temporary files
 command rm -r temp
 

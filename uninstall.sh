@@ -1,12 +1,39 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s nullglob
 
 echo "Uninstalling dotfiles setup"
+
+# Stop self-hosted services while their Quadlet files still exist (they disappear with the unstow)
+QUADLET_DIR=".config/containers/systemd"
+if command -v podman >/dev/null 2>&1; then
+  for unit in "$QUADLET_DIR"/*.container; do
+    echo "Stopping $(basename "$unit" .container)..."
+    systemctl --user stop "$(basename "$unit" .container).service" || true
+  done
+
+  # Named volumes used by the Quadlets (e.g. tabby-data, tabby-models)
+  mapfile -t volumes < <(grep -hoP '^Volume=\K[^/%:][^:]*(?=:)' "$QUADLET_DIR"/*.container | sort -u)
+  if [ "${#volumes[@]}" -gt 0 ]; then
+    read -r -p "Also delete the service data volumes (${volumes[*]})? This removes Tabby's account and models. [y/N] " answer
+    if [[ "$answer" =~ ^[Yy]$ ]]; then
+      for volume in "${volumes[@]}"; do
+        podman volume exists "$volume" && podman volume rm --force "$volume" >/dev/null && echo "Removed volume $volume"
+      done
+    fi
+  fi
+
+  for network in "$QUADLET_DIR"/*.network; do
+    name="$(grep -oP '^NetworkName=\K.+' "$network" || basename "$network" .network)"
+    podman network exists "$name" && podman network rm "$name" >/dev/null && echo "Removed network $name"
+  done
+fi
 
 # Unstow user-level configs
 if command -v stow >/dev/null 2>&1; then
   echo "Removing stow symlinks from home directory..."
   stow -D .
+  systemctl --user daemon-reload
 else
   echo "GNU Stow not found; skipping unstow."
 fi

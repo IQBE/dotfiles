@@ -1,0 +1,5 @@
+[Unit]
+Description=Private network between Tabby and its llama.cpp model server
+
+[Network]
+NetworkName=tabby

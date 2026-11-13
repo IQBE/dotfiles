@@ -15,4 +15,5 @@ installPackages.txt
 setup.sh
 update.sh
 uninstall.sh
+build-tabby-model.sh
 log.txt

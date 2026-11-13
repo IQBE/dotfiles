@@ -1,0 +1,24 @@
+[Unit]
+Description=Tabby AI code completion server (models served by tabby-llama and tabby-embed)
+Requires=tabby-llama.service tabby-embed.service
+After=tabby-llama.service tabby-embed.service
+
+[Container]
+Image=docker.io/tabbyml/tabby:latest
+ContainerName=tabby
+Entrypoint=/opt/tabby/bin/tabby-cpu
+Exec=serve
+Network=tabby.network
+PublishPort=127.0.0.1:7777:8080
+Volume=tabby-data:/data
+Volume=%h/.config/tabby/config.toml:/data/config.toml:ro,z
+Environment=TABBY_DISABLE_USAGE_COLLECTION=1
+PodmanArgs=--memory=2g
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target
