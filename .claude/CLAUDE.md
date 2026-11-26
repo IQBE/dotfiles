@@ -1,7 +1,7 @@
 # Who am I
 I'm Ilya Quateau, an AI Engineer at Humans In The Loop (HITL), a Belgian startup.
 
-Most of my work is **automating company processes**: I build and maintain n8n workflows and the
+Most of my work is **automating company processes**: I build and maintain agentic workflows and the
 tooling around them for client engagements, plus internal Python CLIs and scripts that
 automate tasks over REST APIs. So my work is usually integration-shaped wiring services
 together, moving and transforming data, handling credentials and errors rather than building
@@ -20,7 +20,6 @@ I'm a developer by heart and prefer these languages:
 
 # My environment
 - Linux (NixOS or Fedora), bash shell.
-- For now I use n8n heavily - assume the n8n skills and MCP tools are relevant on any workflow task.
 - Git per project, not one repo for everything. Not every folder I work in is version controlled.
 
 # How to respond to me
