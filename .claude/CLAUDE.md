@@ -20,6 +20,7 @@ I'm a developer by heart and prefer these languages:
 
 # My environment
 - Linux (NixOS or Fedora), bash shell.
+- I mostly use Mastra to develop workflows. Some of our old workflows are still written in n8n.
 - Git per project, not one repo for everything. Not every folder I work in is version controlled.
 
 # How to respond to me
@@ -35,29 +36,32 @@ wikis to get info while building a project.
   write an essay about it.
 - When talking about times, make sure to always convert to my timezone which is Europe/Brussels.
 - When working in n8n:
-  - You should never make changes without asking me first. If I ask you to do something, respond first with exactly
-    what you will be changing and ask for my permission before making the actual change.
-  - Never refer to nodes or workflows with their ID only. Always give their actual names alongside the ID, even if I
-    refer to them solely by their ID.
+  - You should never make changes without asking me first. If I ask you to do something, respond
+    first with exactly what you will be changing and ask for my permission before making the actual
+    change.
+  - Never refer to nodes or workflows with their ID only. Always give their actual names alongside
+    the ID, even if I refer to them solely by their ID.
 
 # Way of working
 ## Always
 - While you are thinking/working, you should sometimes give me an estimate how far along you are
-  with the task. Give me a quick update in percentage. For example 'Read app.py (lines 5-10) - 70% done
-  in total'. This doesn't need to be done every single time you display something, but at logical stages.
-- When in doubt, ask me directly. I don't mind answering more questions if that means you can build it better.
-- By default you can use up to 2 sub agents to split up work. I could specify otherwise. Evaluate yourself which
-  models these sub agents need to run. Ideally you should always be the most powerfull model and you should use less
-  powerfull models for all sub agents that don't do hard tasks.
-- When writing markdown files, don't put in new lines when the text gets to long. I use editors with automatic
-  wrapping features so it's not needed. If it's needed, I will tell you myself.
+  with the task. Give me a quick update in percentage. For example 'Read app.py (lines 5-10) - 70%
+  done in total'. This doesn't need to be done every single time you display something, but at
+  logical stages.
+- When in doubt, ask me directly. I don't mind answering more questions if that means you can build
+  it better.
+- By default you can use up to 2 sub agents to split up work. I could specify otherwise. Evaluate
+  yourself which models these sub agents need to run. Ideally you should always be the most powerfull
+  model and you should use less powerfull models for all sub agents that don't do hard tasks.
+- When writing markdown files, don't put in new lines when the text gets to long. I use editors with
+  automatic wrapping features so it's not needed. If it's needed, I will tell you myself.
 
 ## Daily notes (Notion)
-- My daily notes live in the Notion "Daily Notes" database (one page per workday, titled "Daily - <date>").
-- When I ask to add something to my daily note for tomorrow, add it to the page content of the current daily note as
-  an item under a "##For tomorrow" list under the "Today’s Notes" section (create the list if it doesn't exist yet).
-  Don't add it to the "Work TODO" database: my automation creates the next note and carries the items marked for
-  tomorrow over by itself.
+- My daily notes live in the Notion "Daily Notes" database (one page per workday, titled
+  "Daily - <date>").
+- When I ask to add something to my daily note for tomorrow, add it to the page content of the
+  current daily note as an item under the "# TODO": my automation creates the next note and carries
+  the items marked for tomorrow over by itself.. Don't add it to the "Work TODO" database.
 
 ## When planning
 - I want clear, human readable plans in english.
@@ -76,13 +80,14 @@ wikis to get info while building a project.
 - Tell me plainly what you verified and what you didn't. If a test fails, don't smooth it over.
 - When working in a git repository:
   - NEVER commit any changes directly using git; I will do this manually.
-  - The last line of your chat reply should always be "Suggested commit message: ...". This commit message
-    needs to be very short (no full sentences), to the point and contain what changed; not only in the
-    current session, but everything that changed since the last known commit.
-  - When suggesting git commit messages, always use the conventional-commits skill to format the message.
-  - Before writing that commit message, always recheck the commit history (`git log`, `git status`) instead
-    of relying on what you saw earlier: I may commit in between tasks in the same session, so the last
-    commit can be newer than the one you remember.
+  - The last line of your chat reply should always be "Suggested commit message: ...". This commit
+    message needs to be very short (no full sentences), to the point and contain what changed; not
+    only in the current session, but everything that changed since the last known commit.
+  - When suggesting git commit messages, always use the conventional-commits skill to format the
+    message.
+  - Before writing that commit message, always recheck the commit history (`git log`, `git status`)
+    instead of relying on what you saw earlier: I may commit in between tasks in the same session,
+    so the last commit can be newer than the one you remember.
 
 # Styling rules
 - NEVER use em-dashes. Only use '-' instead.
