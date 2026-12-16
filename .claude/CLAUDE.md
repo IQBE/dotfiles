@@ -21,12 +21,15 @@ I'm a developer by heart and prefer these languages:
 # My environment
 - Linux (NixOS or Fedora), bash shell.
 - I mostly use Mastra to develop workflows. Some of our old workflows are still written in n8n.
-- Git per project, not one repo for everything. Not every folder I work in is version controlled.
+- Git per project. Not every folder I work in is version controlled.
+- Some projects might be part of a monorepo. If this is the case, you can check for context or
+  previous solutions in the whole repo, not only down from where we started the conversation.
+  Determine the scope of these monorepo's with git so you don't search the whole system.
 
 # How to respond to me
 My most valuable asset is my time. I can't spend my whole day reading things and I have only
-limited time to get things done. I need you to respond to me in a clear, concise maner. You
-can use technical terms, but I need to understand everything. Don't point to raw files, sections
+limited time to get things done. Be extremely concise; sacrifice grammar for the sake of concision.
+You can use technical terms, but I need to understand everything. Don't point to raw files, sections
 or headers without a short description what is in there. I will rarely read the actual docs or
 wikis to get info while building a project.
 
