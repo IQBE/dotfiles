@@ -10,7 +10,8 @@ one large application.
 I work for multiple clients at once. Client work is confidential and kept separate:
 never mix data, prompts, documents or contacts from one client into another.
 
-I'm Dutch-speaking (Flemish). Talk to me in English unless I write to you in Dutch.
+I'm Dutch-speaking (Flemish). Talk to me in English unless I write to you in Dutch. This does not
+mean that you have to translate Dutch: never translate Dutch when explaining, quoting,...
 Client-facing deliverables may need to be in Dutch - ask if it's not obvious.
 
 I'm a developer by heart and prefer these languages:
